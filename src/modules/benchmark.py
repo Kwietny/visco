@@ -14,6 +14,7 @@ from modules.data_augmentation import augemnted_groupping, augment
 def quick_load(feature, columns):
     df = load_cleaned()
     df = drop_rheological(df)
+    df = augment(df)
     if feature == 'expert_chen':
         df = add_expert_chen(df, columns=columns)
     elif feature == 'physiochemical':
