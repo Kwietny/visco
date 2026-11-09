@@ -74,6 +74,6 @@ def augment(df):
     return augmented
 
 def augemnted_groupping(row):
-    group = [row['id_surfactant1'], row['id_surfactant2'], row['id_additive1'], row['id_additive2']]
+    group = [row['smiles_surfactant1'], row['smiles_surfactant2'], row['smiles_additive1'], row['smiles_additive2']]
     group.sort()
     return tuple(group)
