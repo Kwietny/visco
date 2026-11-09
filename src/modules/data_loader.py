@@ -66,28 +66,28 @@ def add_physiochemical(df: pd.DataFrame, columns, na=np.nan):
     return df
 
 def add_avalon(df: pd.DataFrame, columns, na=np.nan):
-    physiochemical = pd.read_csv(DATA_DIR / 'avalon.csv', keep_default_na=False, na_values='')
-    physiochemical.loc[len(physiochemical)] = ['None'].extend(np.ones(256) * na)
-    physiochemical = physiochemical.set_index('smiles')
+    avalon = pd.read_csv(DATA_DIR / 'avalon.csv', keep_default_na=False, na_values='')
+    avalon.loc[len(avalon)] = ['None'].extend(np.ones(256) * na)
+    avalon = avalon.set_index('smiles')
     for column in columns:
         prefix = column.replace('smiles_','')
-        df = df.merge(physiochemical.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
+        df = df.merge(avalon.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
     return df
 
 def add_maccs(df: pd.DataFrame, columns, na=np.nan):
-    physiochemical = pd.read_csv(DATA_DIR / 'maccs.csv', keep_default_na=False, na_values='')
-    physiochemical.loc[len(physiochemical)] = ['None'].extend(np.ones(166) * na)
-    physiochemical = physiochemical.set_index('smiles')
+    maccs = pd.read_csv(DATA_DIR / 'maccs.csv', keep_default_na=False, na_values='')
+    maccs.loc[len(maccs)] = ['None'].extend(np.ones(166) * na)
+    maccs = maccs.set_index('smiles')
     for column in columns:
         prefix = column.replace('smiles_','')
-        df = df.merge(physiochemical.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
+        df = df.merge(maccs.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
     return df
 
 def add_bcut2d(df: pd.DataFrame, columns, na=np.nan):
-    physiochemical = pd.read_csv(DATA_DIR / 'bcut2d.csv', keep_default_na=False, na_values='')
-    physiochemical.loc[len(physiochemical)] = ['None'].extend(np.ones(8) * na)
-    physiochemical = physiochemical.set_index('smiles')
+    bcut2d = pd.read_csv(DATA_DIR / 'bcut2d.csv', keep_default_na=False, na_values='')
+    bcut2d.loc[len(bcut2d)] = ['None'].extend(np.ones(8) * na)
+    bcut2d = bcut2d.set_index('smiles')
     for column in columns:
         prefix = column.replace('smiles_','')
-        df = df.merge(physiochemical.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
+        df = df.merge(bcut2d.add_prefix(prefix + '_'), left_on=column, right_on='smiles', how='left')
     return df
