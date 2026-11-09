@@ -11,6 +11,8 @@ def load_cleaned(drop = True) -> pd.DataFrame:
     else:
         return pd.read_csv(DATA_DIR / 'viscoelastic_cleaned.csv', keep_default_na=False, na_values='')
 
+def load_supplement() -> pd.DataFrame:
+    return pd.read_csv(DATA_DIR / 'data_supplement.csv', keep_default_na=False, na_values='')
 
 def save_features(df: pd.DataFrame, name: str) -> None:
     df.to_csv(DATA_DIR / f'{name}.csv', index=False)
