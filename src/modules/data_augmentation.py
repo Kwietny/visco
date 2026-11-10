@@ -73,7 +73,7 @@ def augment(df):
     augmented = pd.concat([df.copy(), swapped_surf, swapped_addi, swapped_both], ignore_index=True)
     return augmented
 
-def augemnted_groupping(row):
+def augemnted_grouping(row):
     group = [row['smiles_surfactant1'], row['smiles_surfactant2'], row['smiles_additive1'], row['smiles_additive2']]
     group.sort()
     return tuple(group)
