@@ -27,7 +27,6 @@ def quick_load(feature, columns):
         df = add_bcut2d(df, columns=columns)
     else:
         return None
-    df = drop_smiles(df)
     return df
 
 def xy_split(df):
