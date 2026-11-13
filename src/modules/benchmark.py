@@ -15,7 +15,6 @@ def quick_load(feature, columns):
     df = load_cleaned()
     df = drop_rheological(df)
     df = augment(df)
-    df = drop_type(df)
     if feature == 'expert_chen':
         df = add_expert_chen(df, columns=columns)
     elif feature == 'physiochemical':
@@ -35,13 +34,14 @@ def xy_split(df):
     X = df.drop(columns=['viscoelasticity'])
     X = drop_ids(X)
     X = drop_smiles(X)
+    df = drop_type(df)
     groups = df[['smiles_surfactant1', 'smiles_surfactant2', 'smiles_additive1', 'smiles_additive2']].fillna('NONE').apply(augemnted_grouping, axis=1)
     return X, y, groups
 
 def simple_test(classifier, X, y, groups, plot=True):
     cv = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42)
 
-    categorical_features = ['type_surfactant1', 'type_surfactant2']
+    #categorical_features = ['type_surfactant1', 'type_surfactant2']
     numerical_features = []
 
     for column in X.columns:
@@ -51,7 +51,7 @@ def simple_test(classifier, X, y, groups, plot=True):
     preprocessor = ColumnTransformer(
         transformers=[
             ('num', 'passthrough', numerical_features),
-            ('cat', OneHotEncoder(), categorical_features)
+            #('cat', OneHotEncoder(), categorical_features)
         ]
     )
 
@@ -77,7 +77,7 @@ def simple_test(classifier, X, y, groups, plot=True):
 def serial_test(classifier, X, y, groups):
     cv = StratifiedGroupKFold(n_splits=10, shuffle=True)
 
-    categorical_features = ['type_surfactant1', 'type_surfactant2']
+    #categorical_features = ['type_surfactant1', 'type_surfactant2']
     numerical_features = []
 
     for column in X.columns:
@@ -87,7 +87,7 @@ def serial_test(classifier, X, y, groups):
     preprocessor = ColumnTransformer(
         transformers=[
             ('num', 'passthrough', numerical_features),
-            ('cat', OneHotEncoder(), categorical_features)
+            #('cat', OneHotEncoder(), categorical_features)
         ]
     )
 
