@@ -47,6 +47,12 @@ def drop_source(df: pd.DataFrame) -> pd.DataFrame:
         'source'
     ])
 
+def drop_type(df: pd.DataFrame) -> pd.DataFrame:
+    return df.drop(columns=[
+        'type_surfactant1',
+        'type_surfactant2'
+    ])
+
 def add_expert_chen(df: pd.DataFrame, columns, na=np.nan):
     expert_chen = pd.read_csv(DATA_DIR / 'expert_chen.csv', keep_default_na=False, na_values='')
     expert_chen.loc[len(expert_chen)] = ['None'].extend(np.ones(18) * na)
