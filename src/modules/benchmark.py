@@ -34,7 +34,7 @@ def xy_split(df):
     X = df.drop(columns=['viscoelasticity'])
     X = drop_ids(X)
     X = drop_smiles(X)
-    df = drop_type(df)
+    X = drop_type(X)
     groups = df[['smiles_surfactant1', 'smiles_surfactant2', 'smiles_additive1', 'smiles_additive2']].fillna('NONE').apply(augemnted_grouping, axis=1)
     return X, y, groups
 
