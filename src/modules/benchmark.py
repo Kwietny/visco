@@ -7,7 +7,7 @@ from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.pipeline import Pipeline
 from modules.data_loader import drop_ids, drop_smiles, add_physiochemical, drop_rheological, load_cleaned, \
-    add_expert_chen, add_avalon, add_maccs, add_bcut2d
+    add_expert_chen, add_avalon, add_maccs, add_bcut2d, drop_type
 from modules.data_augmentation import augemnted_grouping, augment
 
 
@@ -15,6 +15,7 @@ def quick_load(feature, columns):
     df = load_cleaned()
     df = drop_rheological(df)
     df = augment(df)
+    df = drop_type(df)
     if feature == 'expert_chen':
         df = add_expert_chen(df, columns=columns)
     elif feature == 'physiochemical':
